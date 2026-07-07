@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Kimi plugins to use in Claude Code for delegation and code review.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "plugins": [
     {
       "name": "kimi",
       "description": "Use Kimi from Claude Code to delegate coding tasks and deep reasoning.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/kimi"
     }
   ]

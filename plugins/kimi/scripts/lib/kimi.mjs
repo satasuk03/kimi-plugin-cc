@@ -5,7 +5,13 @@ import path from "node:path";
 import { directoryHasEntries } from "./fs.mjs";
 import { binaryAvailable } from "./process.mjs";
 
-export const KIMI_DEFAULT_MODEL = "kimi-k2.7-code";
+// Empty means "don't pass -m", so the kimi CLI falls back to the default_model
+// configured in its own config.toml. Hardcoding a specific alias here is
+// fragile: Kimi renames its coding model between versions (e.g. kimi-k2.7-code
+// -> kimi-code/kimi-for-coding), which breaks every invocation with a
+// "Model ... is not configured" error. Deferring to Kimi's own default keeps
+// the plugin working across versions; users can still override with --model.
+export const KIMI_DEFAULT_MODEL = "";
 
 export const READ_ONLY_PREAMBLE =
   "Operate in READ-ONLY mode. Do NOT modify, create, or delete any files, and do NOT run mutating commands. Investigate and report only.";

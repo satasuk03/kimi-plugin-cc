@@ -7,7 +7,7 @@ description: How to write effective prompts for Kimi K2.7 when delegating
 
 Use this skill when tightening a delegated request into a strong prompt for Kimi K2.7 before calling `task`, `reason`, or `review`.
 
-Kimi K2.7 (`kimi-k2.7-code`, with a faster `kimi-k2.7-code-highspeed` variant) is strong at multi-step agentic coding and tool use, but it works best when the request is explicit and focused rather than open-ended.
+Kimi's coding model is strong at multi-step agentic coding and tool use, but it works best when the request is explicit and focused rather than open-ended.
 
 Core rules:
 - State the goal in one or two sentences before any supporting detail.
