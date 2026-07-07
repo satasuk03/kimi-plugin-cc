@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/header.png" alt="kimi-plugin-cc — Kimi inside Claude Code: delegate coding tasks and deep reasoning, right from your terminal" width="100%">
+</p>
+
 # kimi-plugin-cc
 
 Use Kimi from inside Claude Code to delegate coding tasks and deep reasoning.
