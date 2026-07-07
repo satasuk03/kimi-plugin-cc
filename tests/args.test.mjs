@@ -22,14 +22,14 @@ test("parseArgs handles boolean flags", () => {
 });
 
 test("parseArgs handles value flags with a following token", () => {
-  const { options, positionals } = parseArgs(["do", "it", "--model", "kimi-k2.7-code"], CONFIG);
-  assert.equal(options.model, "kimi-k2.7-code");
+  const { options, positionals } = parseArgs(["do", "it", "--model", "kimi-code/kimi-for-coding"], CONFIG);
+  assert.equal(options.model, "kimi-code/kimi-for-coding");
   assert.deepEqual(positionals, ["do", "it"]);
 });
 
 test("parseArgs handles inline --key=value", () => {
-  const { options } = parseArgs(["--model=kimi-k2.7-code-highspeed"], CONFIG);
-  assert.equal(options.model, "kimi-k2.7-code-highspeed");
+  const { options } = parseArgs(["--model=kimi-code/kimi-for-coding"], CONFIG);
+  assert.equal(options.model, "kimi-code/kimi-for-coding");
 });
 
 test("parseArgs handles boolean flags with inline =false", () => {

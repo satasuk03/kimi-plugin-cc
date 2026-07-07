@@ -33,8 +33,8 @@ function withEnv(patch, run) {
   }
 }
 
-test("KIMI_DEFAULT_MODEL matches the spec", () => {
-  assert.equal(KIMI_DEFAULT_MODEL, "kimi-k2.7-code");
+test("KIMI_DEFAULT_MODEL is empty so kimi uses its own configured default", () => {
+  assert.equal(KIMI_DEFAULT_MODEL, "");
 });
 
 test("getKimiAvailability reports available:true when the fake kimi is on PATH", () => {
@@ -93,7 +93,7 @@ test("runKimiTask returns the fake reply, honoring model and continue flags", as
   const execution = await runKimiTask({
     cwd,
     prompt: "fix the bug",
-    model: "kimi-k2.7-code-highspeed",
+    model: "kimi-code/kimi-for-coding",
     resumeLast: true,
     env,
     onProgress: (event) => progress.push(event)
@@ -102,10 +102,28 @@ test("runKimiTask returns the fake reply, honoring model and continue flags", as
   assert.equal(execution.status, "completed");
   assert.equal(execution.exitStatus, 0);
   assert.equal(execution.finalMessage, "FAKE-REPLY: fix the bug");
-  assert.match(execution.command, /-m kimi-k2\.7-code-highspeed/);
+  assert.ok(execution.command.includes("-m kimi-code/kimi-for-coding"));
   assert.match(execution.command, /-c/);
   assert.ok(progress.length > 0);
-  assert.match(progress[0].text, /model=kimi-k2\.7-code-highspeed, continue=true/);
+  assert.ok(progress[0].text.includes("model=kimi-code/kimi-for-coding, continue=true"));
+});
+
+test("runKimiTask omits -m when no model is given, letting kimi use its default", async () => {
+  const { env } = buildFakeKimiEnv();
+  const cwd = createTempDir("kimi-task-cwd-");
+  const progress = [];
+
+  const execution = await runKimiTask({
+    cwd,
+    prompt: "summarize the repo",
+    model: KIMI_DEFAULT_MODEL,
+    env,
+    onProgress: (event) => progress.push(event)
+  });
+
+  assert.equal(execution.status, "completed");
+  assert.ok(!execution.command.includes("-m "));
+  assert.ok(progress[0].text.includes("model=default"));
 });
 
 test("runKimiTask prepends READ_ONLY_PREAMBLE when readOnly is true", async () => {

@@ -26,8 +26,7 @@ Forwarding rules:
 - Do not use that skill to inspect the repository, reason through the problem yourself, draft a solution, or do any independent work beyond shaping the forwarded prompt text.
 - Do not inspect the repository, read files, grep, monitor progress, poll status, fetch results, cancel jobs, summarize output, or do any follow-up work of your own.
 - Do not call `setup`, `reason`, `review`, `status`, `result`, or `cancel`. This subagent only forwards to `task`.
-- Leave model unset by default. Only add `--model` when the user explicitly asks for a specific model.
-- If the user asks for the fast variant, map that to `--model kimi-k2.7-code-highspeed`.
+- Leave model unset by default so Kimi uses the `default_model` from its own config. Only add `--model <id>` when the user explicitly names a model, and pass that id through exactly as given.
 - Treat `--model <value>` as a runtime control and do not include it in the task text you pass through.
 - Default to a write-capable Kimi run by leaving `--read-only` unset, unless the user explicitly asks for read-only behavior or only wants investigation, diagnosis, or research without edits, in which case add `--read-only`.
 - Treat `--resume` and `--fresh` as routing controls and do not include them in the task text you pass through.

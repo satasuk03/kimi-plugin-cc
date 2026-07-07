@@ -49,9 +49,11 @@ orchestrates calls into Kimi:
   themselves.
 
 Underneath both paths, the plugin shells out to the `kimi` CLI
-(`kimi -p "<prompt>"`) using Kimi's default coding/agentic model,
-**`kimi-k2.7-code`**. You can override the model on any command with
-`--model <id>` (for example the faster `kimi-k2.7-code-highspeed` variant).
+(`kimi -p "<prompt>"`). By default it does not force a model, so Kimi uses
+whatever `default_model` is set in your `kimi` config — this keeps the plugin
+working even as Kimi renames its coding model between versions. You can
+override the model on any command with `--model <id>`, using whatever model
+alias your `kimi` config defines.
 
 ## Requirements
 
@@ -129,7 +131,7 @@ default — Kimi may edit files in your working tree while doing the task.
 ```bash
 /kimi:task implement pagination for the /users endpoint
 /kimi:task --read-only investigate why the build is failing
-/kimi:task --model kimi-k2.7-code-highspeed fix the flaky test quickly
+/kimi:task --model kimi-code/kimi-for-coding fix the flaky test
 /kimi:task --background refactor the auth module
 /kimi:task --wait tidy up the error handling in src/api
 /kimi:task --resume apply the fix we discussed last time
@@ -140,7 +142,8 @@ default — Kimi may edit files in your working tree while doing the task.
   `--wait` runs it in the foreground and waits for completion (foreground is
   the default when neither flag is passed).
 - `--read-only` prevents Kimi from modifying, creating, or deleting files.
-- `--model <id>` overrides the default model (`kimi-k2.7-code`).
+- `--model <id>` overrides the default model. When omitted, Kimi uses the
+  `default_model` from your `kimi` config.
 - `--resume` continues the most recent Kimi session for this task; `--fresh`
   forces a brand-new session. If you omit both, the plugin can offer to
   continue the latest task session for this workspace.
@@ -156,7 +159,7 @@ without touching any files.
 
 ```bash
 /kimi:reason should we split this service into two microservices?
-/kimi:reason --model kimi-k2.7-code-highspeed why might this query be slow?
+/kimi:reason --model kimi-code/kimi-for-coding why might this query be slow?
 /kimi:reason --background do a deep audit of our retry/backoff strategy
 /kimi:reason --resume continue the analysis from the last session
 ```
