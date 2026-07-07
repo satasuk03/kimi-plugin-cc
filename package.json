@@ -1,0 +1,23 @@
+{
+  "name": "kimi-plugin-cc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Use Kimi from Claude Code to delegate coding tasks and deep reasoning.",
+  "license": "MIT",
+  "author": "satasuk03",
+  "homepage": "https://github.com/satasuk03/kimi-plugin-cc#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satasuk03/kimi-plugin-cc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/satasuk03/kimi-plugin-cc/issues"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kimi-plugin-cc",
+  "owner": {
+    "name": "satasuk03",
+    "url": "https://github.com/satasuk03/kimi-plugin-cc"
+  },
+  "metadata": {
+    "description": "Kimi plugins to use in Claude Code for delegation and code review.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "kimi",
+      "description": "Use Kimi from Claude Code to delegate coding tasks and deep reasoning.",
+      "version": "0.1.0",
+      "source": "./plugins/kimi"
+    }
+  ]
+}
