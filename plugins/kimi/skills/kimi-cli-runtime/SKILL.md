@@ -21,7 +21,7 @@ Execution rules:
 - You may use the `kimi-k2-prompting` skill to rewrite the user's request into a tighter Kimi prompt before the single call.
 - That prompt drafting is the only Claude-side work allowed. Do not inspect the repo, solve the task yourself, or add independent analysis outside the forwarded prompt text.
 - Leave model unset by default. Add `--model` only when the user explicitly asks for one.
-- When the user explicitly names a model, pass that id through with `--model <id>` exactly as given; otherwise leave it unset so Kimi uses its configured `default_model`.
+- When the user explicitly names a model, pass that id through with `--model <id>` exactly as given; otherwise leave it unset. Unset means `task` runs on Kimi's configured `default_model`, while `reason` runs on Kimi K3 (`kimi-code/k3`).
 - `kimi:kimi-worker` defaults to a write-capable Kimi run. Add `--read-only` only when the user explicitly asks for read-only behavior or only wants investigation, diagnosis, or research without edits.
 
 Command selection:

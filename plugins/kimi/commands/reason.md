@@ -45,7 +45,7 @@ Operating rules:
 - Return the Kimi companion stdout verbatim to the user.
 - Do not paraphrase, summarize, rewrite, or add commentary before or after it.
 - Do not ask the subagent to inspect files, monitor progress, poll `/kimi:status`, fetch `/kimi:result`, call `/kimi:cancel`, summarize output, or do follow-up work of its own.
-- Leave the model unset unless the user explicitly asks for one; when they do, pass the requested id through with `--model <id>`.
+- Leave the model unset unless the user explicitly asks for one. When unset, the companion runs the reasoning job on Kimi K3 (`kimi-code/k3`); when the user names a model, pass the requested id through with `--model <id>`.
 - Leave `--resume` and `--fresh` in the forwarded request. The subagent handles that routing when it builds the `reason` command.
 - If the helper reports that Kimi is missing or unauthenticated, stop and tell the user to run `/kimi:setup`.
 - If the user did not supply a request, ask what Kimi should analyze, investigate, or reason about.

@@ -49,11 +49,19 @@ orchestrates calls into Kimi:
   themselves.
 
 Underneath both paths, the plugin shells out to the `kimi` CLI
-(`kimi -p "<prompt>"`). By default it does not force a model, so Kimi uses
-whatever `default_model` is set in your `kimi` config — this keeps the plugin
-working even as Kimi renames its coding model between versions. You can
-override the model on any command with `--model <id>`, using whatever model
-alias your `kimi` config defines.
+(`kimi -p "<prompt>"`). Model routing is split by job type:
+
+- **Tasks** (`/kimi:task`) do not force a model, so Kimi uses whatever
+  `default_model` is set in your `kimi` config — this keeps the plugin
+  working even as Kimi renames its coding model between versions.
+- **Reasoning and reviews** (`/kimi:reason`, `/kimi:review`) default to
+  **Kimi K3** (`kimi-code/k3`), Moonshot's strongest reasoning model, since
+  these read-only deep-analysis jobs benefit from it most.
+
+You can override the model on any command with `--model <id>`, using whatever
+model alias your `kimi` config defines (see `kimi provider list`). The
+`kimi-code/k3` alias is configured automatically by the Kimi Code managed
+service; on an older CLI, run `kimi upgrade` and `kimi login` to pick it up.
 
 ## Requirements
 
@@ -166,7 +174,9 @@ without touching any files.
 
 Supports the same background/model/session flags as `/kimi:task`
 (`--background`/`--wait`, `--model`, `--resume`/`--fresh`), but is always
-read-only: Kimi will investigate and report, never edit.
+read-only: Kimi will investigate and report, never edit. Reasoning runs on
+Kimi K3 (`kimi-code/k3`) by default; pass `--model <id>` to use a different
+model.
 
 ### `/kimi:review`
 
@@ -181,7 +191,8 @@ Runs a read-only Kimi review of your local git changes.
 
 Use `--base <ref>` to review your branch against a base ref instead of your
 working tree. It supports `--background` and `--wait`, and `--model <id>` to
-override the default model. This command never modifies your files.
+override the default model (Kimi K3, `kimi-code/k3`). This command never
+modifies your files.
 
 ### `/kimi:status`
 
