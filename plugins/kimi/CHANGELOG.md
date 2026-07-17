@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+Changed.
+
+- `/kimi:reason` and `/kimi:review` now default to Kimi K3 (`kimi-code/k3`)
+  for deeper analysis instead of deferring to the `kimi` CLI's configured
+  `default_model`. `/kimi:task` is unchanged and still uses the CLI default.
+  `--model <id>` overrides on every command. Requires a `kimi` CLI whose
+  managed service exposes the `kimi-code/k3` alias — check with
+  `kimi provider list`, and run `kimi upgrade` / `kimi login` if it is missing.
+
 ## 0.1.1
 
 Fixed.

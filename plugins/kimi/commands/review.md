@@ -1,6 +1,6 @@
 ---
 description: Run a read-only Kimi code review against local git changes
-argument-hint: '[--wait|--background] [--base <ref>] [--scope auto|working-tree|branch]'
+argument-hint: '[--wait|--background] [--base <ref>] [--scope auto|working-tree|branch] [--model <id>]'
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Bash(node:*), Bash(git:*), AskUserQuestion
 ---
@@ -37,6 +37,7 @@ Argument handling:
 - Do not add extra review instructions or rewrite the user's intent.
 - The companion script parses `--wait` and `--background`, but Claude Code's `Bash(..., run_in_background: true)` is what actually detaches the run.
 - `/kimi:review` reviews local git changes only. It does not support staged-only review, unstaged-only review, or extra focus text.
+- Reviews run on Kimi K3 (`kimi-code/k3`) by default. Preserve a user-supplied `--model <id>` exactly to override it.
 
 Foreground flow:
 - Run:

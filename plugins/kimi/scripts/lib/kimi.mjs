@@ -13,6 +13,15 @@ import { binaryAvailable } from "./process.mjs";
 // the plugin working across versions; users can still override with --model.
 export const KIMI_DEFAULT_MODEL = "";
 
+// Read-only deep-analysis runs (reason + review) default to Kimi K3 via the
+// `kimi-code/k3` alias the Kimi Code managed service writes on login. Unlike
+// KIMI_DEFAULT_MODEL this is a deliberate pin: K3 is Moonshot's strongest
+// reasoning model, and these jobs are where model quality matters most.
+// `--model <id>` still overrides. If the alias is missing (older CLI or a
+// non-managed provider), run `kimi upgrade` / `kimi login`, check
+// `kimi provider list`, or pass --model explicitly.
+export const KIMI_REASONING_MODEL = "kimi-code/k3";
+
 export const READ_ONLY_PREAMBLE =
   "Operate in READ-ONLY mode. Do NOT modify, create, or delete any files, and do NOT run mutating commands. Investigate and report only.";
 

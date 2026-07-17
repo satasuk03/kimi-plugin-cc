@@ -19,7 +19,7 @@ import {
   sortJobsNewestFirst,
   spawnBackgroundWorker
 } from "./lib/jobs.mjs";
-import { KIMI_DEFAULT_MODEL, REASONING_PREAMBLE, getKimiAuthStatus, getKimiAvailability, runKimiTask } from "./lib/kimi.mjs";
+import { KIMI_DEFAULT_MODEL, KIMI_REASONING_MODEL, REASONING_PREAMBLE, getKimiAuthStatus, getKimiAvailability, runKimiTask } from "./lib/kimi.mjs";
 import {
   renderBackgroundStarted,
   renderCancelReport,
@@ -148,7 +148,9 @@ async function handleDelegate(kind, options, positionals) {
     throw new Error(`Provide a prompt to send to Kimi for the ${kind === "reason" ? "reasoning" : "task"} request.`);
   }
 
-  const model = options.model || KIMI_DEFAULT_MODEL;
+  // Reasoning runs default to Kimi K3; task runs defer to the kimi CLI's own
+  // configured default. An explicit --model always wins.
+  const model = options.model || (kind === "reason" ? KIMI_REASONING_MODEL : KIMI_DEFAULT_MODEL);
   const readOnly = kind === "reason" ? true : Boolean(options["read-only"]);
   const fresh = Boolean(options.fresh);
   const resumeLast = fresh ? false : Boolean(options["resume-last"]);
@@ -166,7 +168,8 @@ async function handleReview(options) {
   const workspaceRoot = resolveWorkspaceRoot(cwd);
   const target = resolveReviewTarget(workspaceRoot, { base: options.base, scope: options.scope });
   const context = buildReviewContext(workspaceRoot, target);
-  const model = options.model || KIMI_DEFAULT_MODEL;
+  // Reviews default to Kimi K3 for deeper analysis; --model overrides.
+  const model = options.model || KIMI_REASONING_MODEL;
   const prompt = `${REVIEW_INSTRUCTIONS}\n\n${context.label}\n\n${context.content}`;
 
   const request = {

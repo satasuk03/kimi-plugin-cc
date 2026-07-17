@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { buildFakeKimiEnv, buildMissingKimiEnv, createTempDir } from "./helpers.mjs";
 import {
   KIMI_DEFAULT_MODEL,
+  KIMI_REASONING_MODEL,
   READ_ONLY_PREAMBLE,
   getKimiAuthStatus,
   getKimiAvailability,
@@ -35,6 +36,10 @@ function withEnv(patch, run) {
 
 test("KIMI_DEFAULT_MODEL is empty so kimi uses its own configured default", () => {
   assert.equal(KIMI_DEFAULT_MODEL, "");
+});
+
+test("KIMI_REASONING_MODEL pins reason/review runs to the managed Kimi K3 alias", () => {
+  assert.equal(KIMI_REASONING_MODEL, "kimi-code/k3");
 });
 
 test("getKimiAvailability reports available:true when the fake kimi is on PATH", () => {
